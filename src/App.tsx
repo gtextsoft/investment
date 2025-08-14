@@ -135,11 +135,11 @@ function App() {
           <div className="flex items-center space-x-6 text-sm text-gray-600">
             <div className="flex items-center space-x-1">
               <Phone className="w-4 h-4" />
-              <span>+1 (555) 123-4567</span>
+              <span>+234 (811) 018 0000</span>
             </div>
             <div className="flex items-center space-x-1">
               <Mail className="w-4 h-4" />
-              <span>info@drakintayo.com</span>
+              <span>products@stephenakintayo.com</span>
             </div>
           </div>
         </div>
@@ -505,11 +505,11 @@ function App() {
               <div className="space-y-3 text-gray-300">
                 <div className="flex items-center space-x-2">
                   <Phone className="w-4 h-4" />
-                  <span className="text-base">+1 (555) 123-4567</span>
+                  <span className="text-base">+234 (816) 790 1719</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <Mail className="w-4 h-4" />
-                  <span className="text-base">info@drakintayo.com</span>
+                  <span className="text-base">products@stephenakintayo.com</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <MapPin className="w-4 h-4" />
