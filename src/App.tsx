@@ -6,23 +6,14 @@ interface FormData {
   FNAME: string;
   PHONEPREFIX: string;
   PHONE: string;
-  WHAT_CITY_ARE_YOU_IN: string[];
+  CITY_OF_RESIDENCE: string;
   PROFESSIONAL_STATUS: 'Employee' | 'Employer' | '';
   INVESTMENT_INTEREST_AREAS: string[];
   AVAILABLE_INVESTMENT_CAPITAL: string;
   MENTORSHIP_FOCUS: string;
 }
 
-const CITIES = [
-  'Toronto',
-  'Montreal', 
-  'Vancouver',
-  'Calgary',
-  'Edmonton (Alberta)',
-  'Ottawa-Gatineau',
-  'Winnipeg',
-  'Quebec City'
-];
+
 
 const INVESTMENT_CAPITAL_OPTIONS = [
   '$10,000 - $25,000',
@@ -61,7 +52,7 @@ function App() {
     FNAME: '',
     PHONEPREFIX: '1USA',
     PHONE: '',
-    WHAT_CITY_ARE_YOU_IN: [],
+    CITY_OF_RESIDENCE: '',
     PROFESSIONAL_STATUS: '',
     INVESTMENT_INTEREST_AREAS: [],
     AVAILABLE_INVESTMENT_CAPITAL: '',
@@ -82,7 +73,7 @@ function App() {
     if (!formData.EMAIL.trim()) newErrors.EMAIL = 'Email address is required';
     else if (!validateEmail(formData.EMAIL)) newErrors.EMAIL = 'Please enter a valid email address';
     if (!formData.PHONE.trim()) newErrors.PHONE = 'Phone number is required';
-    if (formData.WHAT_CITY_ARE_YOU_IN.length === 0) newErrors.WHAT_CITY_ARE_YOU_IN = 'Please select at least one city';
+    if (!formData.CITY_OF_RESIDENCE.trim()) newErrors.CITY_OF_RESIDENCE = 'City of residence is required';
     if (!formData.PROFESSIONAL_STATUS) newErrors.PROFESSIONAL_STATUS = 'Professional status is required';
     if (!formData.AVAILABLE_INVESTMENT_CAPITAL) newErrors.AVAILABLE_INVESTMENT_CAPITAL = 'Investment capital range is required';
     if (formData.INVESTMENT_INTEREST_AREAS.length === 0) newErrors.INVESTMENT_INTEREST_AREAS = 'Please select at least one investment interest';
@@ -93,14 +84,14 @@ function App() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleInputChange = (field: keyof FormData, value: any) => {
+  const handleInputChange = (field: keyof FormData, value: string | string[]) => {
     setFormData(prev => ({ ...prev, [field]: value }));
     if (errors[field]) {
       setErrors(prev => ({ ...prev, [field]: '' }));
     }
   };
 
-  const handleCheckboxChange = (field: 'WHAT_CITY_ARE_YOU_IN' | 'INVESTMENT_INTEREST_AREAS', value: string, checked: boolean) => {
+  const handleCheckboxChange = (field: 'INVESTMENT_INTEREST_AREAS', value: string, checked: boolean) => {
     const currentValues = formData[field] as string[];
     const newValues = checked 
       ? [...currentValues, value]
@@ -128,8 +119,12 @@ function App() {
       {/* Header */}
       <header className="bg-white shadow-sm">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center space-x-2">
-            <TrendingUp className="w-8 h-8 text-blue-600" />
+          <div className="flex items-center space-x-3">
+            <img 
+              src="/android-chrome-192x192.png" 
+              alt="Dr. Stephen Akintayo Logo" 
+              className="w-10 h-10"
+            />
             <span className="text-xl font-bold text-gray-900">Dr. Stephen Akintayo</span>
           </div>
           <div className="flex items-center space-x-6 text-sm text-gray-600">
@@ -183,7 +178,7 @@ function App() {
             </div>
 
             <form 
-              action="https://app.mailingboss.com/lists/689c9dc39cc18/subscribe" 
+              action="https://app.mailingboss.com/lists/68a6f12f1c430/subscribe" 
               method="post"
               onSubmit={handleSubmit}
               className="space-y-6"
@@ -252,23 +247,18 @@ function App() {
 
               {/* City of Residence */}
               <div>
-                <label className="block text-base font-semibold text-gray-800 mb-4">City of Residence *</label>
-                <div className="grid grid-cols-2 gap-3">
-                  {CITIES.map((city) => (
-                    <label key={city} className="flex items-center py-2">
-                      <input
-                        type="checkbox"
-                        name="WHAT_CITY_ARE_YOU_IN[]"
-                        value={city}
-                        checked={formData.WHAT_CITY_ARE_YOU_IN.includes(city)}
-                        onChange={(e) => handleCheckboxChange('WHAT_CITY_ARE_YOU_IN', city, e.target.checked)}
-                        className="w-5 h-5 text-blue-600 focus:ring-3 focus:ring-blue-400 rounded border-2 border-gray-300"
-                      />
-                      <span className="ml-3 text-base text-gray-800 font-medium">{city}</span>
-                    </label>
-                  ))}
-                </div>
-                {errors.WHAT_CITY_ARE_YOU_IN && <p className="text-red-600 text-base font-medium mt-2" role="alert">{errors.WHAT_CITY_ARE_YOU_IN}</p>}
+                <label htmlFor="CITY_OF_RESIDENCE" className="block text-base font-semibold text-gray-800 mb-3">City of Residence *</label>
+                <input
+                  type="text"
+                  id="CITY_OF_RESIDENCE"
+                  name="CITY_OF_RESIDENCE"
+                  value={formData.CITY_OF_RESIDENCE}
+                  onChange={(e) => handleInputChange('CITY_OF_RESIDENCE', e.target.value)}
+                  className={`w-full px-4 py-4 text-lg rounded-lg border-2 ${errors.CITY_OF_RESIDENCE ? 'border-red-400' : 'border-gray-300'} focus:ring-3 focus:ring-blue-400 focus:border-blue-500 transition-all duration-200`}
+                  placeholder="Enter your city of residence"
+                  required
+                />
+                {errors.CITY_OF_RESIDENCE && <p className="text-red-600 text-base font-medium mt-2" role="alert">{errors.CITY_OF_RESIDENCE}</p>}
               </div>
 
               {/* Professional Status */}
@@ -487,8 +477,12 @@ function App() {
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-3 gap-8">
             <div>
-              <div className="flex items-center space-x-2 mb-4">
-                <TrendingUp className="w-6 h-6 text-blue-400" />
+              <div className="flex items-center space-x-3 mb-4">
+                <img 
+                  src="/android-chrome-192x192.png" 
+                  alt="Dr. Stephen Akintayo Logo" 
+                  className="w-8 h-8"
+                />
                 <span className="text-xl font-bold">Dr. Stephen Akintayo</span>
               </div>
               <p className="text-gray-400 mb-4">
